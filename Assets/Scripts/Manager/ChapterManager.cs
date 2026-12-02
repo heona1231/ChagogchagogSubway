@@ -44,6 +44,22 @@ public class ChapterManager : MonoBehaviour
 
     private void Start()
     {
+        if (GameManager.Instance != null) // 마지막 챕터 페이지로 돌아가는 기능
+        {
+            int stageNumber =
+                GameManager.Instance.CurrentStageNumber;
+
+            int pageCount = Mathf.CeilToInt(
+                (float)totalStageCount / stagesPerPage
+            );
+
+            currentPage = Mathf.Clamp(
+                (stageNumber - 1) / stagesPerPage,
+                0,
+                pageCount - 1
+            );
+        }
+
         RefreshCurrentChapter();
     }
 
