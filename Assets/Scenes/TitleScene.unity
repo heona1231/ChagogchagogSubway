@@ -544,6 +544,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   normalSprite: {fileID: 21300000, guid: aea1f93fb4f602e41b43e09ad1c2184f, type: 3}
   hoverSprite: {fileID: 21300000, guid: aca834fd3119fa045b6abeb7b2696e4b, type: 3}
+  normalKey: btn_start_normal
+  hoverKey: btn_start_hover
 --- !u!1 &85677029
 GameObject:
   m_ObjectHideFlags: 0
@@ -1278,6 +1280,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   normalSprite: {fileID: 21300000, guid: 7fc9a27caf7b8a841a6c5c002de1afdd, type: 3}
   hoverSprite: {fileID: 21300000, guid: b45486632740e4045b0eb8fdd54dd4c3, type: 3}
+  normalKey: 
+  hoverKey: 
 --- !u!1 &380750704
 GameObject:
   m_ObjectHideFlags: 0
@@ -1456,6 +1460,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   normalSprite: {fileID: 21300000, guid: 30b7c0880aee9ce4596af6a821c98905, type: 3}
   hoverSprite: {fileID: 21300000, guid: 3025c68efb0bcfd48a4f4321d67e3e38, type: 3}
+  normalKey: 
+  hoverKey: 
 --- !u!61 &473388036
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4436,6 +4442,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   normalSprite: {fileID: 21300000, guid: 7ec993e7df482bf4d92d2e27fb6fc9bd, type: 3}
   hoverSprite: {fileID: 21300000, guid: ff1143c874d316c488992ead89e38a6a, type: 3}
+  normalKey: 
+  hoverKey: 
 --- !u!61 &1137436533
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5969,6 +5977,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1913152712}
   - component: {fileID: 1913152711}
+  - component: {fileID: 1913152713}
   m_Layer: 0
   m_Name: bgTitleScene2
   m_TagString: Untagged
@@ -6046,6 +6055,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1913152713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1913152710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8b66beff1f284d4fa3e1a4702c33752, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: bgTitleScene
 --- !u!1 &1929333548
 GameObject:
   m_ObjectHideFlags: 0
