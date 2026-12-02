@@ -21,7 +21,18 @@ public class Player : MonoBehaviour
     private Block draggingBlock = null;
     private int draggingOrder = 100;
 
-    [SerializeField] private bool isClickToAttach = false; // true: 클릭, false: 드래그
+    private bool IsClickToAttach
+    {
+        get
+        {
+            if (OptionManager.Instance != null)
+                return OptionManager.Instance.GetCurrentPickupType() == OptionManager.PickupType.Click;
+
+            // OptionManager가 없는 씬이면 저장된 값을 직접 읽음 (기본값 Click)
+            return PlayerPrefs.GetInt("PickupType", (int)OptionManager.PickupType.Click)
+                   == (int)OptionManager.PickupType.Click;
+        }
+    }
     // 박세은 추가: 키 바인딩
     [Header("Keyboard Interaction")]
     [SerializeField] private StageIcon menuIcon;
@@ -79,7 +90,7 @@ public class Player : MonoBehaviour
             if (draggingBlock != null)
             {
                 // 이미 들고 있다면 놓기 (클릭 모드에서만 가능)
-                if (isClickToAttach || Input.GetKeyDown(KeyCode.E))
+                if (IsClickToAttach || Input.GetKeyDown(KeyCode.E))
                 {
                     EndDrag();
                     AudioManager.Instance.PlaySFX(SFXType.BlockPlace);
@@ -136,7 +147,7 @@ public class Player : MonoBehaviour
             UpdatePreview(draggingBlock, draggingBlock.transform.position);
 
             // 드래그 모드 전용 - 마우스를 떼면 배치
-            if (!isClickToAttach && Input.GetMouseButtonUp(0))
+            if (!IsClickToAttach && Input.GetMouseButtonUp(0))
             {
                 EndDrag();
             }
