@@ -10,19 +10,21 @@ public class IconHover : MonoBehaviour
     [SerializeField] private string hoverKey;
 
     private SpriteRenderer spriteRenderer;
-    private bool isHovered;
+    private bool isHovered; // 강혜원 작성
 
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
+    // 강혜원 작성
     private void OnEnable()
     {
         Localization.OnLanguageChanged += Refresh;
         Refresh();
     }
 
+    // 강혜원 작성
     private void OnDisable()
     {
         Localization.OnLanguageChanged -= Refresh;
@@ -31,17 +33,20 @@ public class IconHover : MonoBehaviour
 
     private void OnMouseEnter()
     {
+        // 강혜원 작성
         isHovered = true;
         Refresh();
+
         AudioManager.Instance.PlaySFX(SFXType.UIHover);
     }
     private void OnMouseExit()
     {
+        // 강혜원 작성
         isHovered = false;
         Refresh();
     }
 
-    // 현재 상태(호버 여부)와 현재 언어에 맞는 스프라이트 적용
+    // 강혜원 작성, 현재 상태(호버 여부)와 현재 언어에 맞는 스프라이트 적용
     private void Refresh()
     {
         Sprite sprite = isHovered
@@ -51,6 +56,7 @@ public class IconHover : MonoBehaviour
         if (sprite != null) spriteRenderer.sprite = sprite;
     }
 
+    // 강혜원 작성
     private Sprite Resolve(string key, Sprite fallback)
     {
         if (string.IsNullOrEmpty(key)) return fallback;
