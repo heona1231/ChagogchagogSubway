@@ -90,6 +90,7 @@ public class OptionManager : MonoBehaviour
         PlayerPrefs.Save();
 
         RefreshLanguageButtons();
+        Localization.NotifyChanged();
 
         Debug.Log("[OptionManager] 한국어 선택");
     }
@@ -102,6 +103,7 @@ public class OptionManager : MonoBehaviour
         PlayerPrefs.Save();
 
         RefreshLanguageButtons();
+        Localization.NotifyChanged();
 
         Debug.Log("[OptionManager] English 선택");
     }
