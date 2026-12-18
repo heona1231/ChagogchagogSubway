@@ -85,12 +85,12 @@ public class Player : MonoBehaviour
     private void HandleInput()
     {
         // 좌클릭 (드래그 시작)
-        if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.E))
+        if (Input.GetMouseButtonDown(0) || KeyBinding.GetDown(UserAction.Grab))
         {
             if (draggingBlock != null)
             {
                 // 이미 들고 있다면 놓기 (클릭 모드에서만 가능)
-                if (IsClickToAttach || Input.GetKeyDown(KeyCode.E))
+                if (IsClickToAttach || KeyBinding.GetDown(UserAction.Grab))
                 {
                     EndDrag();
                     AudioManager.Instance.PlaySFX(SFXType.BlockPlace);
@@ -105,7 +105,7 @@ public class Player : MonoBehaviour
         }
 
         // 우클릭 (회전)
-        if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.R)) // 박세은, R키 바인딩
+        if (Input.GetMouseButtonDown(1) || KeyBinding.GetDown(UserAction.Rotate)) // 박세은, R키 바인딩
         {
             Block targetBlock = draggingBlock != null ? draggingBlock : hoveredBlock;
 
@@ -371,7 +371,7 @@ public class Player : MonoBehaviour
     // 박세은 추가: 키 바인딩(ESC키)
     private void HandleMenuInput()
     {
-        if (!Input.GetKeyDown(KeyCode.Escape))
+        if (!KeyBinding.GetDown(UserAction.Menu))
         {
             return;
         }
