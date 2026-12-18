@@ -4,7 +4,7 @@ public class SettingsPanelDebug : MonoBehaviour
 {
     private void OnEnable()
     {
-        Debug.LogWarning(
+        Debug.Log( // 강혜원 수정, 경고 -> 기본 로그
             $"★★★★★ SettingsPanel 켜짐 ★★★★★ " +
             $"frame={Time.frameCount}, time={Time.time}"
         );
@@ -12,7 +12,7 @@ public class SettingsPanelDebug : MonoBehaviour
 
     private void OnDisable()
     {
-        Debug.LogError(
+        Debug.Log( // 강혜원 수정, 오류 -> 기본 로그
             $"★★★★★ SettingsPanel 꺼짐 ★★★★★ " +
             $"frame={Time.frameCount}, time={Time.time}\n" +
             System.Environment.StackTrace
