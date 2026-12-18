@@ -248,6 +248,8 @@ public class OptionManager : MonoBehaviour
         PlayerPrefs.DeleteAll();
         PlayerPrefs.Save();
 
+        KeyBinding.ResetToDefault(); // 강혜원 추가, 키바인딩 리셋
+
         Debug.Log("[OptionManager] 저장 데이터 초기화 완료");
 
         // 초기화된 기본 설정을 바로 화면에 반영하기 위해
