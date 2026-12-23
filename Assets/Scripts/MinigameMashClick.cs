@@ -73,7 +73,7 @@ public class MinigameMashClick : MonoBehaviour
                 currentGauge = maxGauge;
             }
 
-            if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space))
+            if (Input.GetMouseButtonDown(0) || KeyBinding.GetDown(UserAction.Minigame)) // 강혜원 수정, 키가 아닌 UserAction을 사용하도록 수정
             {
                 currentGauge -= clickDecreaseAmount;
                 if(currentGauge < 0)

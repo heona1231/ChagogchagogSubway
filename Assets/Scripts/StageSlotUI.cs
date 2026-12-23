@@ -2,6 +2,7 @@
 
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class StageSlotUI : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class StageSlotUI : MonoBehaviour
     [SerializeField] private StageSelectButton stageSelectButton;
     [SerializeField] private Button stageButton;
     [SerializeField] private Image stageImage;
+    [SerializeField] private TMP_Text stageNumberText;
 
     [Header("Star")]
     [SerializeField] private Image starImage;
@@ -38,6 +40,12 @@ public class StageSlotUI : MonoBehaviour
     {
         // 챕터와 스테이지 번호 설정
         stageSelectButton.Initialize(chapterNumber, stageNumber);
+
+        // 스테이지 번호 텍스트 표시 (추가)
+        if (stageNumberText != null)
+        {
+            stageNumberText.text = $"{chapterNumber}-{stageNumber}";
+        }
 
         // 스테이지 잠금 상태 설정
         stageImage.sprite = isUnlocked

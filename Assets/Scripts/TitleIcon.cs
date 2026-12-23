@@ -1,14 +1,21 @@
-// ¹Ú¼¼Àº ÀÛ¼º
+// ï¿½Ú¼ï¿½ï¿½ï¿½ ï¿½Û¼ï¿½
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class TitleIcon : MonoBehaviour
 {
     [SerializeField] private bool isStartIcon = false;
     [SerializeField] private bool isQuitIcon = false;
 
+    [SerializeField] private bool isOptionIcon = false; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½, OptionIcon ï¿½ß°ï¿½
+
     private void OnMouseUpAsButton()
     {
         AudioManager.Instance.AudioUiClick();
+
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Û¼ï¿½, ï¿½ï¿½ï¿½ï¿½Ã¢ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å¬ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+        if (OptionManager.Instance != null && OptionManager.Instance.IsPanelOpen)
+            return;
 
         if (isStartIcon)
         {
@@ -18,6 +25,11 @@ public class TitleIcon : MonoBehaviour
         if (isQuitIcon)
         {
             GameManager.Instance.QuitGame();
+        }
+
+        if (isOptionIcon)
+        {
+            OptionManager.Instance.OpenSettingsPanel();
         }
     }
 }
