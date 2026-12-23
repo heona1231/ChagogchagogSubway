@@ -408,7 +408,7 @@ public class Player : MonoBehaviour
     }
 
     // 의자 위에 놓인 블록의 스프라이트를 계산하여 적용하는 함수
-    private void UpdateBlockSpriteOnChair(Block block, Vector2 snappedPos)
+    public void UpdateBlockSpriteOnChair(Block block, Vector2 snappedPos)
     {
         bool isChair = Board.Main.IsChairCell(snappedPos, block.shapeOffset, block.shapeCells);
         if (!isChair)

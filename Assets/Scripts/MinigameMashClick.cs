@@ -138,7 +138,7 @@ public class MinigameMashClick : MonoBehaviour
             );
         }
 
-        MinigameManager.Instance.EndMinigame();
+        MinigameManager.Instance.EndMinigame(true); // 강혜원 수정, 클리어 됐는지 확인 위함
 
         AudioManager.Instance.PlaySFX(SFXType.MiniClear);
 
