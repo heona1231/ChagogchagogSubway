@@ -39,7 +39,7 @@ public class StageIcon : MonoBehaviour
     public void BackToMainMenu()
     {
         GameManager.Instance.BackToChapter();
-        AudioManager.Instance.PlayBGM(AudioManager.Instance.bgmSoundsIngame[0]);
+        AudioManager.Instance.PlayBGM(AudioManager.Instance.bgmSoundMenu);
     }
 
     public void GoToNextStage()
