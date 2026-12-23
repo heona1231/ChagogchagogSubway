@@ -53,6 +53,7 @@ public class StageSlotUI : MonoBehaviour
             : lockSprite;
 
         stageButton.interactable = isUnlocked;
+        stageNumberText.gameObject.SetActive(isUnlocked);
 
         // 별 개수에 따른 이미지 설정
         starCount = Mathf.Clamp(starCount, 0, 3);
