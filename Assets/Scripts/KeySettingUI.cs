@@ -138,6 +138,16 @@ public class KeySettingUI : MonoBehaviour
         while (pressed == KeyCode.None)
         {
             yield return null;
+
+            // 입력 대기 중 설정창이 닫히면 취소
+            if (!keyBlock.gameObject.activeInHierarchy)
+            {
+                keyText.text = ToDisplayName(KeyBinding.GetKey(action));
+                KeyBinding.IsRebinding = false;
+                rebindRoutine = null;
+                yield break;
+            }
+
             pressed = GetPressedKey();
         }
 
