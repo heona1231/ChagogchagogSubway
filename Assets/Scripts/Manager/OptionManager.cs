@@ -57,6 +57,10 @@ public class OptionManager : MonoBehaviour
     [SerializeField] private Sprite fullscreenSelectedSprite;
     [SerializeField] private Sprite fullscreenUnselectedSprite;
 
+    [Header("창 모드 크기")] // 강혜원 추가, 창모드 설정 위함
+    [SerializeField] private int windowedWidth = 1280;
+    [SerializeField] private int windowedHeight = 720;
+
     public bool IsPanelOpen => settingsPanel != null && settingsPanel.activeSelf; // 강혜원 작성, 설정창 활성화 여부
 
     private void Awake()
@@ -190,11 +194,17 @@ public class OptionManager : MonoBehaviour
     {
         if (currentScreenMode == ScreenModeType.Fullscreen)
         {
-            Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
+            // 강혜원 수정, 실행한 컴퓨터의 모니터 해상도로 전체화면
+            Screen.SetResolution(
+                Display.main.systemWidth,
+                Display.main.systemHeight,
+                FullScreenMode.FullScreenWindow
+            );
         }
-        else
+        else if (Screen.fullScreenMode != FullScreenMode.Windowed) // 강혜원 수정
         {
-            Screen.fullScreenMode = FullScreenMode.Windowed;
+            // 전체화면 -> 창 모드로 돌아올 때
+            Screen.SetResolution(windowedWidth, windowedHeight, FullScreenMode.Windowed);
         }
     }
 
