@@ -24,7 +24,8 @@ public class GameManager : MonoBehaviour
     private bool canGoNextStage;
     private bool limitTimePlayed = false;
 
-    public bool IsPaused => isPaused;
+    public bool IsPaused => isPaused || !isPlaying; // 강혜원 수정, 플레이 중이 아닐 때에도 일시정지로 판단하도록 추가
+    public bool IsPlaying => isPlaying; // 강혜원 추가, 플레이 중인지 확인
 
     private void Awake()
     {

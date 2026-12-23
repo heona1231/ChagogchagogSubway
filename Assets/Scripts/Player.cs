@@ -60,6 +60,11 @@ public class Player : MonoBehaviour
             HandleHover();
             HandleInput();
         }
+        else if (draggingBlock != null)
+        {
+            // 블록을 든 채로 일시정지되면 원래 자리로 되돌림
+            CancelDrag();
+        }
 
         UpdateCursor(isPaused);
     }
@@ -289,6 +294,32 @@ public class Player : MonoBehaviour
         {
             hoveredBlock = null;
         }
+    }
+
+    // 드래그를 취소하고 블록을 집기 전 상태로 되돌리는 함수
+    private void CancelDrag()
+    {
+        if (draggingBlock == null) return;
+
+        // 보드에 놓여질 위치 보기 비활성화
+        if (Board.Main != null) Board.Main.HidePreview();
+        if (Board.Background != null) Board.Background.HidePreview();
+
+        if (draggingBlock.spriteRenderer != null)
+        {
+            draggingBlock.spriteRenderer.sortingOrder = draggingBlock.originalOrder;
+        }
+
+        draggingBlock.ReturnToStart();
+
+        // 돌아간 자리에 맞게 스프라이트 갱신
+        if (draggingBlock.currentBoard == Board.Main)
+            UpdateBlockSpriteOnChair(draggingBlock, draggingBlock.transform.position);
+        else
+            draggingBlock.ChangeBlockSpriteSitdown(0);
+
+        draggingBlock = null;
+        hoveredBlock = null;
     }
 
     private void TryRotateBlock(Block targetBlock)

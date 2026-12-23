@@ -21,6 +21,19 @@ public class MinigameManager : MonoBehaviour
         Instance = this;
     }
 
+    // 강혜원 추가, 일시정지 중에는 미니게임 UI를 숨김/ 재개되면 다시 표시
+    private void Update()
+    {
+        if (currentUiInstance == null) return;
+
+        bool isPaused = GameManager.Instance != null && GameManager.Instance.IsPaused;
+
+        if (currentUiInstance.activeSelf == isPaused)
+        {
+            currentUiInstance.SetActive(!isPaused);
+        }
+    }
+
     //미니게임 시작 시, 미니게임스크립트에서 호출할 함수
     public void StartMashClickMinigame(MinigameMashClick sourceBlock, Vector3 position, float maxGauge)
     {
