@@ -60,6 +60,11 @@ public class Player : MonoBehaviour
             HandleHover();
             HandleInput();
         }
+        else if (draggingBlock != null)
+        {
+            // 블록을 든 채로 일시정지되면 원래 자리로 되돌림
+            CancelDrag();
+        }
 
         UpdateCursor(isPaused);
     }
@@ -291,6 +296,32 @@ public class Player : MonoBehaviour
         }
     }
 
+    // 드래그를 취소하고 블록을 집기 전 상태로 되돌리는 함수
+    private void CancelDrag()
+    {
+        if (draggingBlock == null) return;
+
+        // 보드에 놓여질 위치 보기 비활성화
+        if (Board.Main != null) Board.Main.HidePreview();
+        if (Board.Background != null) Board.Background.HidePreview();
+
+        if (draggingBlock.spriteRenderer != null)
+        {
+            draggingBlock.spriteRenderer.sortingOrder = draggingBlock.originalOrder;
+        }
+
+        draggingBlock.ReturnToStart();
+
+        // 돌아간 자리에 맞게 스프라이트 갱신
+        if (draggingBlock.currentBoard == Board.Main)
+            UpdateBlockSpriteOnChair(draggingBlock, draggingBlock.transform.position);
+        else
+            draggingBlock.ChangeBlockSpriteSitdown(0);
+
+        draggingBlock = null;
+        hoveredBlock = null;
+    }
+
     private void TryRotateBlock(Block targetBlock)
     {
         // 다음 회전 시의 가상 좌표를 계산
@@ -408,7 +439,7 @@ public class Player : MonoBehaviour
     }
 
     // 의자 위에 놓인 블록의 스프라이트를 계산하여 적용하는 함수
-    private void UpdateBlockSpriteOnChair(Block block, Vector2 snappedPos)
+    public void UpdateBlockSpriteOnChair(Block block, Vector2 snappedPos)
     {
         bool isChair = Board.Main.IsChairCell(snappedPos, block.shapeOffset, block.shapeCells);
         if (!isChair)

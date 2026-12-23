@@ -67,6 +67,25 @@ public class MinigameMashClick : MonoBehaviour
     {
         while (isGameActive)
         {
+            // 강혜원 추가, 일시정지 적용 위함
+            if (GameManager.Instance != null && GameManager.Instance.IsPaused)
+            {
+                // 게임 클리어 or 시간 초과: 미니게임 리셋
+                if (!GameManager.Instance.IsPlaying)
+                {
+                    ResetMinigame(false);
+                    MinigameManager.Instance.EndMinigame();
+                    yield break;
+                }
+
+                // 메뉴 활성화: 잠시 정지
+                if (GameManager.Instance.IsPaused)
+                {
+                    yield return null;
+                    continue;
+                }
+            }
+
             currentGauge += autoChargeSpeed * Time.deltaTime;
             if (currentGauge > maxGauge)
             {
@@ -138,7 +157,7 @@ public class MinigameMashClick : MonoBehaviour
             );
         }
 
-        MinigameManager.Instance.EndMinigame();
+        MinigameManager.Instance.EndMinigame(true); // 강혜원 수정, 클리어 됐는지 확인 위함
 
         AudioManager.Instance.PlaySFX(SFXType.MiniClear);
 
@@ -146,7 +165,7 @@ public class MinigameMashClick : MonoBehaviour
     }
 
     //미니게임 리셋
-    public void ResetMinigame()
+    public void ResetMinigame(bool playSfx = true) // 강혜원 수정, 일시정지 시 효과음 중복 막기 위함
     {
         StopAllCoroutines();
         isGameActive = false;
@@ -155,6 +174,7 @@ public class MinigameMashClick : MonoBehaviour
 
         UpdateSprite();
 
-        AudioManager.Instance.PlaySFX(SFXType.MiniFail);
+        if (playSfx) // 강혜원 수정, 효과음 활성화 시 조건 추가
+            AudioManager.Instance.PlaySFX(SFXType.MiniFail);
     }
 }

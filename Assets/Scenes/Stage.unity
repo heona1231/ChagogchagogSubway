@@ -2323,6 +2323,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mashClickUiPrefab: {fileID: 6869269271534356797, guid: 91cb27603a40d0f4a8c7ef37a59a29b2, type: 3}
+  player: {fileID: 524859726}
 --- !u!4 &1435406840
 Transform:
   m_ObjectHideFlags: 0
