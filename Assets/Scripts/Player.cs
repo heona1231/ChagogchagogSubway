@@ -161,6 +161,8 @@ public class Player : MonoBehaviour
 
     private void StartDrag(Block targetBlock)
     {
+        targetBlock.StopShake();
+
         //서현아 수정 : 다른 블럭 클릭 시 미니게임 초기화
         var activeMinigame = MinigameManager.Instance.CurrentlyActiveMinigame;
         if (activeMinigame != null)
@@ -324,6 +326,8 @@ public class Player : MonoBehaviour
 
     private void TryRotateBlock(Block targetBlock)
     {
+        targetBlock.StopShake();
+
         // 다음 회전 시의 가상 좌표를 계산
         Vector2Int[] currentCells = targetBlock.shapeCells;
         Vector2Int[] nextCells = new Vector2Int[currentCells.Length];
@@ -360,6 +364,7 @@ public class Player : MonoBehaviour
                     board.PlaceBlock(targetBlock, currentPos, targetBlock.shapeOffset, currentCells);
                     // 회전 실패 시 피드백 추가
                     AudioManager.Instance.PlaySFX(SFXType.BlockCancle);
+                    targetBlock.PlayShake();
                     return;
                 }
             }
@@ -403,6 +408,12 @@ public class Player : MonoBehaviour
     private void HandleMenuInput()
     {
         if (!KeyBinding.GetDown(UserAction.Menu))
+        {
+            return;
+        }
+
+        // 클리어/실패 패널이 떠 있을 때는 메뉴를 열 수 없음
+        if (GameManager.Instance != null && !GameManager.Instance.IsPlaying)
         {
             return;
         }

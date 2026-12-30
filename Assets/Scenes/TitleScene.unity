@@ -2034,6 +2034,8 @@ MonoBehaviour:
   fullscreenButtonImage: {fileID: 1438716545}
   fullscreenSelectedSprite: {fileID: 21300000, guid: 6c2ad59f3fd0e6f42a808313a9b526b9, type: 3}
   fullscreenUnselectedSprite: {fileID: 21300000, guid: 308a9dc21cbd5024daf4699a242f21f0, type: 3}
+  windowedWidth: 1280
+  windowedHeight: 720
 --- !u!4 &608277454
 Transform:
   m_ObjectHideFlags: 0
