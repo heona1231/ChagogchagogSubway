@@ -121,10 +121,7 @@ public class Block : MonoBehaviour
                     GameObject cell = Instantiate(blockCell, transform);
 
                     // 회전된 좌표를 기반으로 배치
-                    //cell.transform.localPosition = new Vector3(rx * gridSize, ry * gridSize, 0);
-                    // 강혜원 수정, 아래와 같이 수정
-                    // 부모가 이미 회전되어 있으므로 회전 전 좌표로 배치
-                    cell.transform.localPosition = new Vector3((x - 1) * gridSize, (1 - y) * gridSize, 0);
+                    cell.transform.localPosition = new Vector3(rx * gridSize, ry * gridSize, 0);
 
                     if (cell.TryGetComponent<SpriteRenderer>(out var sr))
                     {

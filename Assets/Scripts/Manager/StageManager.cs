@@ -109,7 +109,6 @@ public class StageManager : MonoBehaviour
         //Debug.Log($"é��{currentStageData.chapterNumber} ��������{currentStageData.stageNumber} ����");
 
         //서현아 수정, block data 가져오기
-        /** 강혜원 수정, 초기 회전값 적용 위함 아래와 같이 수정
         foreach (var blockSpawnData in currentStageData.blockSpawnDatas)
         {
             Block newBlock = Instantiate(blockPrefab, blockSpawnData.spawnPosition, Quaternion.identity);
@@ -118,14 +117,6 @@ public class StageManager : MonoBehaviour
             {
                 newBlock.RotateBlock();
             }
-        }
-        **/
-        foreach (var blockSpawnData in currentStageData.blockSpawnDatas)
-        {
-            // RotateBlock()이 -90도씩 돌리므로 부호를 맞춤
-            Quaternion spawnRotation = Quaternion.Euler(0f, 0f, -blockSpawnData.spawnRotation);
-            Block newBlock = Instantiate(blockPrefab, blockSpawnData.spawnPosition, spawnRotation);
-            newBlock.Initialize(blockSpawnData.blockDataPrefab);
         }
 
         //서현아 수정, audio 출력
