@@ -117,6 +117,7 @@ public class StageManager : MonoBehaviour
             {
                 newBlock.RotateBlock();
             }
+            newBlock.TryApplyToBoard();
         }
 
         //서현아 수정, audio 출력

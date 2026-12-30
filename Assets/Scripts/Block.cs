@@ -126,14 +126,34 @@ public class Block : MonoBehaviour
         }
 
         shapeCells = cellsList.ToArray(); // 강혜원 작성
-
-        if (Board.Main != null && Board.Main.IsValidPlacement(transform.position, shapeOffset, shapeCells))
+        //서현아 수정 초기 회전값 오류로 밑의 TryApplyToBoard() 코드로 대체
+        /*if (Board.Main != null && Board.Main.IsValidPlacement(transform.position, shapeOffset, shapeCells))
         {
             ApplyToBoard(Board.Main, Board.Main.GetSnappedPosition(transform.position, shapeOffset, shapeCells));
         }
         else if (Board.Background != null && Board.Background.IsValidPlacement(transform.position, shapeOffset, shapeCells))
         {
             ApplyToBoard(Board.Background, Board.Background.GetSnappedPosition(transform.position, shapeOffset, shapeCells));
+        }*/
+    }
+
+    public void TryApplyToBoard()
+    {
+        if (Board.Main != null &&
+            Board.Main.IsValidPlacement(transform.position, shapeOffset, shapeCells))
+        {
+            ApplyToBoard(
+                Board.Main,
+                Board.Main.GetSnappedPosition(transform.position, shapeOffset, shapeCells)
+            );
+        }
+        else if (Board.Background != null &&
+                 Board.Background.IsValidPlacement(transform.position, shapeOffset, shapeCells))
+        {
+            ApplyToBoard(
+                Board.Background,
+                Board.Background.GetSnappedPosition(transform.position, shapeOffset, shapeCells)
+            );
         }
     }
 
