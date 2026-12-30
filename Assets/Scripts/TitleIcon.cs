@@ -8,6 +8,7 @@ public class TitleIcon : MonoBehaviour
     [SerializeField] private bool isQuitIcon = false;
 
     [SerializeField] private bool isOptionIcon = false; // ������ ����, OptionIcon �߰�
+    [SerializeField] private bool isGuideIcon = false;
 
     private void OnMouseUpAsButton()
     {
@@ -30,6 +31,11 @@ public class TitleIcon : MonoBehaviour
         if (isOptionIcon)
         {
             OptionManager.Instance.OpenSettingsPanel();
+        }
+
+        if (isGuideIcon)
+        {
+            OptionManager.Instance.OpenGuidePanel();
         }
     }
 }
