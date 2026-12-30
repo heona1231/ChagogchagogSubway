@@ -34,5 +34,5 @@ MonoBehaviour:
     spawnPosition: {x: -2.64, y: -2.64, z: 0}
     spawnRotation: 0
   - blockDataPrefab: {fileID: 11400000, guid: e93bc5fc7426c7f418aa46f5fe65d5e3, type: 2}
-    spawnPosition: {x: -5.28, y: -0.66, z: 0}
+    spawnPosition: {x: -5.28, y: 0, z: 0}
     spawnRotation: 0

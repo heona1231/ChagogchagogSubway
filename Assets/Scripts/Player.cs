@@ -98,7 +98,6 @@ public class Player : MonoBehaviour
                 if (IsClickToAttach || KeyBinding.GetDown(UserAction.Grab))
                 {
                     EndDrag();
-                    AudioManager.Instance.PlaySFX(SFXType.BlockPlace);
                 }
             }
             else if (hoveredBlock != null)
@@ -250,6 +249,7 @@ public class Player : MonoBehaviour
 
             if (Board.Main.IsValidPlacement(snappedPos, draggingBlock.shapeOffset, draggingBlock.shapeCells))
             {
+                AudioManager.Instance.PlaySFX(SFXType.BlockPlace);
                 draggingBlock.ApplyToBoard(Board.Main, snappedPos);
 
                 // Main 보드에 둘 때 의자 타일인지 확인 후 모양 변경
@@ -269,6 +269,7 @@ public class Player : MonoBehaviour
         else if (Board.Background != null && Board.Background.IsValidPlacement(rawPos, draggingBlock.shapeOffset, draggingBlock.shapeCells))
         {
             Vector2 snappedPos = Board.Background.GetSnappedPosition(rawPos, draggingBlock.shapeOffset, draggingBlock.shapeCells);
+            AudioManager.Instance.PlaySFX(SFXType.BlockPlace);
             draggingBlock.ApplyToBoard(Board.Background, snappedPos);
 
             // Background 보드로 갈 때는 일반 모양(서 있는 모양)으로 설정

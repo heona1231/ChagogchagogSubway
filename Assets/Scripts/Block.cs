@@ -250,6 +250,7 @@ public class Block : MonoBehaviour
         if (currentBoard != null)
         {
             currentBoard.PlaceBlock(this, transform.position, shapeOffset, shapeCells);
+            AudioManager.Instance.PlaySFX(SFXType.BlockCancle);
         }
     }
 
