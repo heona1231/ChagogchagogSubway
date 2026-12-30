@@ -1,5 +1,6 @@
 //서현아 작성
 
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -27,6 +28,14 @@ public class Block : MonoBehaviour
     [HideInInspector] public Board originalBoard;
     private Quaternion originalRotation;
     private Vector2Int[] originalShapeCells;
+
+    // 강혜원 작성, 블록의 흔들림 구현 위함
+    [Header("Shake")]
+    [SerializeField] private float shakeDuration = 0.2f;
+    [SerializeField] private float shakeStrength = 0.08f;
+    [SerializeField] private int shakeCount = 3; // 왕복 횟수
+    private Coroutine shakeCoroutine;
+    private Vector3 shakeOriginLocalPos;
 
     private void Awake()
     {
@@ -112,7 +121,10 @@ public class Block : MonoBehaviour
                     GameObject cell = Instantiate(blockCell, transform);
 
                     // 회전된 좌표를 기반으로 배치
-                    cell.transform.localPosition = new Vector3(rx * gridSize, ry * gridSize, 0);
+                    //cell.transform.localPosition = new Vector3(rx * gridSize, ry * gridSize, 0);
+                    // 강혜원 수정, 아래와 같이 수정
+                    // 부모가 이미 회전되어 있으므로 회전 전 좌표로 배치
+                    cell.transform.localPosition = new Vector3((x - 1) * gridSize, (1 - y) * gridSize, 0);
 
                     if (cell.TryGetComponent<SpriteRenderer>(out var sr))
                     {
@@ -256,5 +268,53 @@ public class Block : MonoBehaviour
     public PassengerType GetPassengerType()
     {
         return blockData.passengerType;
+    }
+
+    // 강혜원 작성, 외부에서 흔들림 호출할 수 있는 함수
+    public void PlayShake()
+    {
+        if (spriteRenderer == null) return;
+
+        StopShake();
+        shakeOriginLocalPos = spriteRenderer.transform.localPosition;
+        shakeCoroutine = StartCoroutine(ShakeRoutine());
+    }
+
+    // 강혜원 작성, 흔들림을 즉시 멈추고 원래 위치로 복구
+    public void StopShake()
+    {
+        if (shakeCoroutine == null) return;
+
+        StopCoroutine(shakeCoroutine);
+        shakeCoroutine = null;
+        spriteRenderer.transform.localPosition = shakeOriginLocalPos;
+    }
+
+    // 강혜원 작성, 흔들림 구현
+    private IEnumerator ShakeRoutine()
+    {
+        Transform target = spriteRenderer.transform;
+        Vector3 originPos = target.position;
+        float elapsed = 0f;
+
+        while (elapsed < shakeDuration)
+        {
+            float t = elapsed / shakeDuration;
+            // 점점 약해지는 좌우 흔들림
+            float offset = Mathf.Sin(t * shakeCount * 2f * Mathf.PI) * shakeStrength * (1f - t);
+            target.position = originPos + Vector3.right * offset;
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        target.localPosition = shakeOriginLocalPos;
+        shakeCoroutine = null;
+    }
+
+    // 강혜원 작성, 블록이 비활성화되거나 파괴될 때 흔들림을 멈추고 위치 복구
+    private void OnDisable()
+    {
+        StopShake();
     }
 }
