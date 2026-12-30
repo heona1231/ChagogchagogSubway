@@ -33,6 +33,9 @@ public class OptionManager : MonoBehaviour
     [Header("설정창")]
     [SerializeField] private GameObject settingsPanel;
 
+    [Header("도감")]
+    [SerializeField] private GameObject guidePanel;
+
     [Header("언어 버튼")]
     [SerializeField] private Image koreanButtonImage;
     [SerializeField] private Sprite koreanSelectedSprite;
@@ -288,8 +291,19 @@ public class OptionManager : MonoBehaviour
         settingsPanel.SetActive(true);
     }
 
+    public void OpenGuidePanel()
+    {
+        Debug.Log("OpenGuidePanel 호출됨");
+        guidePanel.SetActive(true);
+    }
+
     public void CloseSettingsPanel()
     {
         settingsPanel.SetActive(false);
+    }
+
+    public void CloseGuidePanel()
+    {
+        guidePanel.SetActive(false);
     }
 }
