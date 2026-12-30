@@ -359,7 +359,7 @@ public class Player : MonoBehaviour
                     // 불가능하면 원상복구하고 회전 취소
                     board.PlaceBlock(targetBlock, currentPos, targetBlock.shapeOffset, currentCells);
                     // 회전 실패 시 피드백 추가
-
+                    AudioManager.Instance.PlaySFX(SFXType.BlockCancle);
                     return;
                 }
             }
